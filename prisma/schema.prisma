@@ -1,0 +1,171 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat    = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+enum UserRole {
+  ADMIN
+  SUPER_ADMIN
+  USER
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ContentType{
+  TEXT
+  VIDEO
+}
+
+enum PostType{
+  HISTOIRE
+  ACTUALITE
+}
+
+model User {
+  id            String   @id @default(cuid())
+
+  name          String
+
+  email         String   @unique
+
+  password      String?
+
+  photoPath     String?
+
+  bio           String?
+
+  role          UserRole @default(USER)
+
+  isActive      Boolean @default(true)
+
+  refreshToken  String? 
+
+  createdAt     DateTime @default(now())
+
+  updatedAt     DateTime @updatedAt
+
+  news          NewsletterSubscriber?
+
+  @@index([isActive, role])
+}
+
+model Staff {
+  id            String   @id @default(cuid())
+
+  name          String
+
+  photoPath     String
+
+  poste         String
+
+  isActive     Boolean   @default(true) 
+
+  linkedin      String?
+
+  twitter       String?
+
+  facebook       String? 
+
+  createdAt     DateTime @default(now())
+
+  updatedAt     DateTime @updatedAt 
+
+  @@index([isActive])
+}
+
+model Post {
+  id            String   @id @default(cuid())
+
+  title         String
+
+  content       String   @db.Text
+
+  contentType   ContentType 
+
+  postType      PostType
+
+  status        PostStatus @default(DRAFT)
+
+  publishedAt   DateTime?
+
+  slug          String
+
+  summary       String       
+
+  views         Int @default(0)
+
+  categoryId    String
+
+  thumbnail     String 
+
+  createdAt     DateTime @default(now())
+
+  updatedAt     DateTime @updatedAt
+
+  category      Category @relation(fields:[categoryId], references:[id])
+
+  postView      PostView[]
+
+  @@index([title, status, contentType, postType])
+}
+
+model PostView{
+  id            String   @id @default(cuid())
+
+  postId        String
+  post          Post     @relation(fields: [postId], references:[id], onDelete: Cascade)
+
+  visitorId     String
+
+  createdAt     DateTime  @default(now()) 
+
+  @@index([postId, visitorId])
+}
+
+
+model Category {
+  id          String @id @default(cuid())
+
+  name        String
+
+  createdAt   DateTime @default(now())
+
+  posts    Post[]
+}
+
+
+
+model NewsletterSubscriber {
+  id          String    @id @default(cuid())
+
+  createdAt   DateTime  @default(now())
+
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Rapport{
+  id            String   @id @default(cuid())
+  fileName      String
+  fileKey       String
+  mimeType      String
+  size          BigInt
+  createdAt     DateTime @default(now())
+}
+

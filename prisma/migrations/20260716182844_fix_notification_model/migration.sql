@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Notification" ALTER COLUMN "cancelledBy" DROP NOT NULL,
+ALTER COLUMN "clientId" DROP NOT NULL,
+ALTER COLUMN "washerId" DROP NOT NULL;

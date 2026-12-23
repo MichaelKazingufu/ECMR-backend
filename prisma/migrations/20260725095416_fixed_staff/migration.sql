@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Staff" ALTER COLUMN "linkedin" DROP NOT NULL,
+ALTER COLUMN "twitter" DROP NOT NULL,
+ALTER COLUMN "whatsapp" DROP NOT NULL;

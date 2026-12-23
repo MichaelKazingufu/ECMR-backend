@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Otp" ALTER COLUMN "attemps" DROP NOT NULL;
+
+-- AlterTable
+ALTER TABLE "User" ALTER COLUMN "sexe" SET DATA TYPE TEXT;
