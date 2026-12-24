@@ -1,6 +1,6 @@
 import { HttpException, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { ContentType, PostStatus } from 'generated/prisma/enums';
+import { ContentType, PostStatus, PostType } from 'generated/prisma/enums';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { cleanHtml, dateFormater, prepareHtml } from 'src/utils/helpers';
 
@@ -11,60 +11,28 @@ export class BlogService {
         private config: ConfigService
     ){}
 
-    async getHomeBlogs(){
-        try {
-            const [
-                teams,
-                activities,
-                posts
-            ] = await Promise.all([
-                this.prisma.staff.findMany({
-                    where:{
-                        isActive: true
-                    }
-                }),
-    
-                this.prisma.post.findMany({
-                    where:{
-                        status: PostStatus.PUBLISHED,
-                        contentType: ContentType.VIDEO
-                    },
-                    take: 4
-                }),
-    
-                this.prisma.post.findMany({
-                    where:{
-                        status: PostStatus.PUBLISHED,
-                        contentType: {
-                            not: ContentType.VIDEO
-                        }
-                    },
-                    orderBy:{
-                        createdAt: 'desc'
-                    },
+    async getBlogs(type: PostType){
+        return await this.prisma.post.findMany({
+            where:{
+                postType: type,
+                publishedAt: {
+                    not: null
+                }
+            },
+            select:{
+                id: true,
+                title: true,
+                summary: true,
+                publishedAt: true,
+                thumbnail: true,
+                contentType: true,
+                category: {
                     select:{
-                        id: true,
-                        title: true,
-                        thumbnail: true,
-                        summary: true,
-                        slug: true,
-                    },
-                    take: 4
-                })
-            ])
-
-            return {
-                teams,
-                activities,
-                posts 
+                        name: true
+                    }
+                },
             }
-        } catch (error) {
-            if(error instanceof HttpException) throw error
-            return {
-                success: false,
-                message: 'failed to fetch posts'
-            }
-        }
+        })
     }
     async getInternalPosts(){
         try {

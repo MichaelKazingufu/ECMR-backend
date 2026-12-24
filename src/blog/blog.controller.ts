@@ -2,14 +2,15 @@ import { Controller, Get, Param, Req, Res } from '@nestjs/common';
 import { BlogService } from './blog.service';
 import { Request, Response } from 'express';
 import { randomUUID } from 'crypto';
+import { PostType } from 'generated/prisma/enums';
 
 @Controller('api/blogs')
 export class BlogController {
   constructor(private readonly blogService: BlogService) {}
 
-  @Get()
-  getHomeBlogs(){
-    return this.blogService.getHomeBlogs()
+  @Get(':type')
+  getHomeBlogs(@Param('type') type:PostType){
+    return this.blogService.getBlogs(type)
   }
   @Get('publication')
   getInternalPosts(){
