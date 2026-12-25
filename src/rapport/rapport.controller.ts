@@ -6,8 +6,6 @@ import { AuthGuard } from 'src/auth/guard';
 import { RolesGuard } from 'src/role/guard';
 
 @Controller('api/rapports')
-@UseGuards(AuthGuard, RolesGuard)
-@Roles(UserRole.SUPER_ADMIN, UserRole.ADMIN)
 export class RapportController {
   constructor(private readonly rapportService: RapportService) {}
 

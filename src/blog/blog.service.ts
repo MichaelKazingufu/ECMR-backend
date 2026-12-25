@@ -12,7 +12,7 @@ export class BlogService {
     ){}
 
     async getBlogs(type: PostType){
-        return await this.prisma.post.findMany({
+        const data = await this.prisma.post.findMany({
             where:{
                 postType: type,
                 publishedAt: {
@@ -23,6 +23,7 @@ export class BlogService {
                 id: true,
                 title: true,
                 summary: true,
+                slug: true,
                 publishedAt: true,
                 thumbnail: true,
                 contentType: true,
@@ -33,6 +34,19 @@ export class BlogService {
                 },
             }
         })
+
+        return data.length == 0? data : data.map(item =>(
+            {
+                id: item.id,
+                title: item.title,
+                summary: item.summary,
+                slug: item.slug,
+                publishedAt: item.publishedAt,
+                thumbnail: `${process.env.R2_PUBLIC_URL}/${item.thumbnail}`,
+                contentType: item.contentType,
+                category: item.category.name
+            }
+        ))
     }
     async getInternalPosts(){
         try {
@@ -152,9 +166,8 @@ export class BlogService {
 
                 const posts = await this.prisma.post.findMany({
                     where:{
-                        status: PostStatus.PUBLISHED,
-                        contentType: {
-                            not: ContentType.VIDEO
+                        publishedAt: {
+                            not: null
                         },
                         id:{
                             not: post.id
@@ -166,11 +179,15 @@ export class BlogService {
                     select:{
                         id: true,
                         title: true,
-                        slug: true,
-                        summary: true,
                         thumbnail: true,
                         publishedAt: true,
-                        views: true,
+                        contentType: true,
+                        category: {
+                            select:{
+                                name: true
+                            }
+                        },
+                        slug: true
                     }
                 })
 
@@ -188,7 +205,15 @@ export class BlogService {
                         category: post.category.name,
                         slug: post.slug
                     },
-                    posts 
+                    posts: posts.length === 0 ? posts : posts.map(post =>({
+                        id: post.id ,
+                        title: post.title,
+                        thumbnail: `${process.env.R2_PUBLIC_URL}/${post.thumbnail}`,
+                        contentType: post.contentType,
+                        category: post.category.name,
+                        slug: post.slug,
+                        publishedAt: dateFormater(post.publishedAt!),
+                    }))
                 }
             }
 

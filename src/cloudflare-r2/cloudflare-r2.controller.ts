@@ -9,8 +9,7 @@ import { AuthGuard } from 'src/auth/guard';
 import { RolesGuard } from 'src/role/guard';
 
 @Controller('api/cloudflare-r2')
-@UseGuards(AuthGuard, RolesGuard)
-@Roles(UserRole.SUPER_ADMIN, UserRole.ADMIN)
+
 export class CloudflareR2Controller {
   constructor(
     private readonly cloudflareR2Service: CloudflareR2Service,
@@ -18,6 +17,8 @@ export class CloudflareR2Controller {
   ) {}
 
   @Post('presigned-url')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(UserRole.SUPER_ADMIN, UserRole.ADMIN)
   async getPresignedUrl(
     @Body() dto: PresignUrlDto
   ) {

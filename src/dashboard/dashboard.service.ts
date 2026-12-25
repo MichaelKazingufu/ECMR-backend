@@ -1,5 +1,5 @@
 import { HttpException, Injectable } from '@nestjs/common';
-import { ContentType, PostStatus, UserRole } from 'generated/prisma/enums';
+import { ContentType, PostStatus, PostType, UserRole } from 'generated/prisma/enums';
 import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
@@ -14,8 +14,8 @@ export class DashboardService {
             const [
                 totalUsers,
                 admins,
-                publications,
-                presse,
+                stories,
+                news,
                 videoPosts,
                 reports,
                 categories,
@@ -32,11 +32,13 @@ export class DashboardService {
                 }),
                 this.prisma.post.count({
                     where:{
+                        postType: PostType.HISTOIRE,
                         status: PostStatus.PUBLISHED,
                     }
                 }),
                 this.prisma.post.count({
                     where:{
+                        postType: PostType.ACTUALITE,
                         status: PostStatus.PUBLISHED,
                     }
                 }),
@@ -55,8 +57,8 @@ export class DashboardService {
             return {
                 totalUsers,
                 admins,
-                publications,
-                presse,
+                stories,
+                news,
                 videoPosts,
                 reports,
                 categories,
