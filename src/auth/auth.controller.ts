@@ -24,6 +24,16 @@ export class AuthController {
     return this.config.get("COOKIE_SAMESITE")
   }
 
+  private getCookieOptions() {
+    return {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      sameSite: this.getSameSite(),
+      // domain: `.${this.config.get('DOMAINE_NAME')}`,
+    };
+  }
+
   @Post('resetPassword')
   @HttpCode(HttpStatus.OK)
   @UseGuards(AuthGuard, RolesGuard)
@@ -67,18 +77,12 @@ export class AuthController {
     const data = await this.authService.login(dto)
 
     res.cookie('accessToken', data?.accessToken,{
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: this.getSameSite(),
-      domain: `.${this.config.get('DOMAINE_NAME')}`,
+      ...this.getCookieOptions,
       maxAge: 15 * 60 * 1000,
     })
 
     res.cookie('refreshToken', data?.refreshToken,{
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: this.getSameSite(),
-      domain: `.${this.config.get('DOMAINE_NAME')}`,
+      ...this.getCookieOptions,
       maxAge: 7 * 24 * 60 * 60 * 1000
     })
 
@@ -100,18 +104,12 @@ export class AuthController {
     const data = await this.authService.refresh(user)
 
     res.cookie('accessToken', data?.accessToken,{
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: this.getSameSite(),
-      domain: `.${this.config.get('DOMAINE_NAME')}`,
+      ...this.getCookieOptions,
       maxAge: 15 * 60 * 1000,
     })
 
     res.cookie('refreshToken', data?.refreshToken,{
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: this.getSameSite(),
-      domain: `.${this.config.get('DOMAINE_NAME')}`,
+      ...this.getCookieOptions,
       maxAge: 7 * 24 * 60 * 60 * 1000,
     })
     return {
