@@ -11,7 +11,8 @@ async function bootstrap() {
     origin: [
       'http://localhost:3000',
       'http://localhost:3001',
-      "https://ecmr-backend-production.up.railway.app"
+      "https://ecmr-front-vto9.vercel.app",
+      "https://ecmr-front.vercel.app"
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
