@@ -28,9 +28,9 @@ export class AuthController {
     return {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      path: '/',
+      // path: '/',
       sameSite: this.getSameSite(),
-      // domain: `.${this.config.get('DOMAINE_NAME')}`,
+      domain: `.${this.config.get('DOMAINE_NAME')}`,
     };
   }
 
@@ -124,15 +124,11 @@ export class AuthController {
     @Res({passthrough: true}) res: Response
   ){
     res.clearCookie('accessToken',{
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: this.getSameSite(),
+      ...this.getCookieOptions,
     })
 
     res.clearCookie('refreshToken',{
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: this.getSameSite(),
+      ...this.getCookieOptions,
     })
 
     return {
