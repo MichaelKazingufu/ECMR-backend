@@ -197,7 +197,7 @@ export class BlogService {
                     post: {
                         id: post.id ,
                         title: post.title,
-                        thumbnail: post.thumbnail,
+                        thumbnail: `${process.env.R2_PUBLIC_URL}/${post.thumbnail}`,
                         publishedAt: dateFormater(post.publishedAt!),
                         content: post.content,
                         views: post.views,
