@@ -28,7 +28,7 @@ export class AuthController {
     return {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      // path: '/',
+      path: '/',
       sameSite: this.getSameSite(),
       domain: `.${this.config.get('DOMAINE_NAME')}`,
     };
