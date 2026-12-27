@@ -12,7 +12,9 @@ async function bootstrap() {
       'http://localhost:3000',
       'http://localhost:3001',
       "https://ecmr-front-vto9.vercel.app",
-      "https://ecmr-front.vercel.app"
+      "https://ecmr-front.vercel.app",
+      "https://ecmr-front.mobilecarwashcd.com",
+      "https://ecmr-admin.mobilecarwashcd.com"
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
