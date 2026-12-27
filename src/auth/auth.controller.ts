@@ -77,12 +77,12 @@ export class AuthController {
     const data = await this.authService.login(dto)
 
     res.cookie('accessToken', data?.accessToken,{
-      ...this.getCookieOptions,
+      ...this.getCookieOptions(),
       maxAge: 15 * 60 * 1000,
     })
 
     res.cookie('refreshToken', data?.refreshToken,{
-      ...this.getCookieOptions,
+      ...this.getCookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000
     })
 
@@ -104,12 +104,12 @@ export class AuthController {
     const data = await this.authService.refresh(user)
 
     res.cookie('accessToken', data?.accessToken,{
-      ...this.getCookieOptions,
+      ...this.getCookieOptions(),
       maxAge: 15 * 60 * 1000,
     })
 
     res.cookie('refreshToken', data?.refreshToken,{
-      ...this.getCookieOptions,
+      ...this.getCookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000,
     })
     return {
@@ -124,11 +124,11 @@ export class AuthController {
     @Res({passthrough: true}) res: Response
   ){
     res.clearCookie('accessToken',{
-      ...this.getCookieOptions,
+      ...this.getCookieOptions(),
     })
 
     res.clearCookie('refreshToken',{
-      ...this.getCookieOptions,
+      ...this.getCookieOptions(),
     })
 
     return {
