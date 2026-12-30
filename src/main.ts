@@ -11,10 +11,9 @@ async function bootstrap() {
     origin: [
       'http://localhost:3000',
       'http://localhost:3001',
-      "https://ecmr-front-vto9.vercel.app",
-      "https://ecmr-front.vercel.app",
-      "https://ecmr-front.mobilecarwashcd.com",
-      "https://ecmr-admin.mobilecarwashcd.com"
+      "https://admin.mediarelief.org",
+      "https://mediarelief.org",
+      "https://www.mediarelief.org",
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
